@@ -33,23 +33,42 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) return null;
+        if (!credentials?.email || !credentials?.password) {
+          console.error("[Auth] Missing credentials");
+          return null;
+        }
 
         try {
           const user = await db.user.findUnique({
             where: { email: credentials.email as string },
           });
 
-          if (!user || user.role !== "ADMIN") return null;
-          if (!user.passwordHash) return null;
+          if (!user) {
+            console.error("[Auth] No user found for email:", credentials.email);
+            return null;
+          }
+
+          if (user.role !== "ADMIN") {
+            console.error("[Auth] User is not ADMIN:", credentials.email);
+            return null;
+          }
+
+          if (!user.passwordHash) {
+            console.error("[Auth] User has no password hash:", credentials.email);
+            return null;
+          }
 
           const isValid = await bcrypt.compare(
             credentials.password as string,
             user.passwordHash
           );
 
-          if (!isValid) return null;
+          if (!isValid) {
+            console.error("[Auth] Invalid password for:", credentials.email);
+            return null;
+          }
 
+          console.log("[Auth] Successful login for:", credentials.email);
           return {
             id: user.id,
             name: user.name,
@@ -57,7 +76,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             role: user.role,
           };
         } catch (error) {
-          console.error("Auth error:", error);
+          console.error("[Auth] Database error:", error);
           return null;
         }
       },
@@ -66,6 +85,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   session: { strategy: "jwt" },
   pages: {
     signIn: "/login",
+    error: "/error",
   },
   callbacks: {
     async jwt({ token, user }) {

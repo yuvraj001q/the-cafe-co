@@ -4,6 +4,7 @@ import { GALLERY_IMAGES, BUSINESS_INFO } from "@/lib/utils";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Instagram } from "lucide-react";
 import Link from "next/link";
+import { CafeImage } from "@/components/ui/CafeImage";
 
 export function InstagramGallery() {
   return (
@@ -27,7 +28,6 @@ export function InstagramGallery() {
         {/* Masonry-style Gallery Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
           {GALLERY_IMAGES.map((image, index) => {
-            // Create masonry effect with different heights
             const heights = [
               "aspect-square",
               "aspect-[3/4]",
@@ -60,11 +60,16 @@ export function InstagramGallery() {
                   <div
                     className={`group relative ${heightClass} rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300`}
                   >
-                    {/* Placeholder */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-cream-200 via-coffee-100 to-amber-50 group-hover:scale-110 transition-transform duration-700" />
+                    <CafeImage
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      placeholderColor="from-cream-200 via-coffee-100 to-amber-50"
+                    />
 
                     {/* Overlay on hover */}
-                    <div className="absolute inset-0 bg-coffee-900/0 group-hover:bg-coffee-900/40 transition-colors duration-300 flex items-center justify-center">
+                    <div className="absolute inset-0 bg-coffee-900/0 group-hover:bg-coffee-900/40 transition-colors duration-300 flex items-center justify-center z-10">
                       <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-center">
                         <Instagram className="w-8 h-8 text-white mx-auto mb-2" />
                         <p className="text-white font-body text-sm font-semibold">
@@ -72,15 +77,6 @@ export function InstagramGallery() {
                         </p>
                       </div>
                     </div>
-
-                    {/* Uncomment with real images:
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-700"
-                    />
-                    */}
                   </div>
                 </Link>
               </FadeIn>

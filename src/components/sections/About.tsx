@@ -3,6 +3,7 @@
 import { BUSINESS_INFO } from "@/lib/utils";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Clock, MapPin, Coffee } from "lucide-react";
+import { CafeImage } from "@/components/ui/CafeImage";
 
 export function About() {
   return (
@@ -13,29 +14,12 @@ export function About() {
           <FadeIn direction="left">
             <div className="relative">
               <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
-                {/* Placeholder */}
-                <div className="absolute inset-0 bg-gradient-to-br from-terracotta-100 via-cream-200 to-coffee-100 flex items-center justify-center">
-                  <div className="text-center p-8">
-                    <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-terracotta-200/50 flex items-center justify-center">
-                      <Coffee className="w-8 h-8 text-terracotta-400" />
-                    </div>
-                    <p className="text-coffee-400 font-body text-sm">
-                      About Image
-                      <br />
-                      <span className="text-xs text-coffee-300">
-                        /images/about-cafe.jpg
-                      </span>
-                    </p>
-                  </div>
-                </div>
-                {/* Uncomment with real image:
-                <Image
+                <CafeImage
                   src="/images/about-cafe.jpg"
                   alt="Inside The Cafe Co. - warm and inviting atmosphere"
                   fill
-                  className="object-cover"
+                  placeholderColor="from-terracotta-100 via-cream-200 to-coffee-100"
                 />
-                */}
               </div>
 
               {/* Experience badge */}

@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/utils";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { CafeImage } from "@/components/ui/CafeImage";
 
 export function FeaturedCategories() {
   return (
@@ -34,8 +35,13 @@ export function FeaturedCategories() {
                   transition={{ duration: 0.3 }}
                   className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300"
                 >
-                  {/* Placeholder gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-coffee-100 via-cream-200 to-amber-50 group-hover:scale-110 transition-transform duration-700" />
+                  <CafeImage
+                    src={category.image}
+                    alt={category.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    placeholderColor="from-coffee-100 via-cream-200 to-amber-50"
+                  />
 
                   {/* Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-coffee-900/80 via-coffee-900/20 to-transparent" />
@@ -56,15 +62,6 @@ export function FeaturedCategories() {
                       <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </div>
                   </div>
-
-                  {/* Uncomment when real images are added:
-                  <Image
-                    src={category.image}
-                    alt={category.name}
-                    fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  */}
                 </motion.div>
               </Link>
             </FadeIn>

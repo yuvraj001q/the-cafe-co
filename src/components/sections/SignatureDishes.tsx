@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { SIGNATURE_DISHES } from "@/lib/utils";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Star } from "lucide-react";
+import { CafeImage } from "@/components/ui/CafeImage";
 
 export function SignatureDishes() {
   return (
@@ -35,25 +36,19 @@ export function SignatureDishes() {
                 <div className="flex flex-col sm:flex-row">
                   {/* Image */}
                   <div className="relative w-full sm:w-48 h-48 sm:h-auto flex-shrink-0">
-                    <div className="absolute inset-0 bg-gradient-to-br from-cream-200 to-coffee-100 group-hover:scale-105 transition-transform duration-500 flex items-center justify-center">
-                      <p className="text-coffee-300 font-body text-xs text-center px-4">
-                        {dish.image}
-                      </p>
-                    </div>
+                    <CafeImage
+                      src={dish.image}
+                      alt={dish.name}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 192px"
+                      placeholderColor="from-cream-200 to-coffee-100"
+                    />
                     {/* Badge */}
-                    <div className="absolute top-3 left-3">
+                    <div className="absolute top-3 left-3 z-10">
                       <span className="px-3 py-1 bg-coffee-500 text-white text-xs font-body font-semibold rounded-full">
                         {dish.badge}
                       </span>
                     </div>
-                    {/* Uncomment with real images:
-                    <Image
-                      src={dish.image}
-                      alt={dish.name}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    */}
                   </div>
 
                   {/* Content */}

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Calendar } from "lucide-react";
 import Link from "next/link";
 import { BUSINESS_INFO } from "@/lib/utils";
+import { CafeImage } from "@/components/ui/CafeImage";
 
 export function Hero() {
   return (
@@ -85,30 +86,13 @@ export function Hero() {
             className="order-1 lg:order-2 relative"
           >
             <div className="relative aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
-              {/* Placeholder - Replace with real image */}
-              <div className="absolute inset-0 bg-gradient-to-br from-coffee-100 via-cream-200 to-terracotta-100 flex items-center justify-center">
-                <div className="text-center p-8">
-                  <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-coffee-200/50 flex items-center justify-center">
-                    <span className="text-3xl">☕</span>
-                  </div>
-                  <p className="text-coffee-400 font-body text-sm">
-                    Hero Image
-                    <br />
-                    <span className="text-xs text-coffee-300">
-                      /images/hero-cafe.jpg
-                    </span>
-                  </p>
-                </div>
-              </div>
-              {/* Uncomment when real image is added:
-              <Image
+              <CafeImage
                 src="/images/hero-cafe.jpg"
                 alt="The Cafe Co. - Cozy cafe interior with warm lighting"
                 fill
-                className="object-cover"
                 priority
+                placeholderColor="from-coffee-100 via-cream-200 to-terracotta-100"
               />
-              */}
             </div>
 
             {/* Floating badge */}

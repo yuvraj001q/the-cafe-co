@@ -15,7 +15,7 @@ export function About() {
             <div className="relative">
               <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
                 <CafeImage
-                  src="/images/about-cafe.jpg"
+                  src="https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=800&h=1000&fit=crop"
                   alt="Inside The Cafe Co. - warm and inviting atmosphere"
                   fill
                   placeholderColor="from-terracotta-100 via-cream-200 to-coffee-100"

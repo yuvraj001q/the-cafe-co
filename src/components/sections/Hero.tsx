@@ -100,7 +100,7 @@ export function Hero() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 1.2, duration: 0.5 }}
-              className="absolute -bottom-4 -left-4 sm:bottom-8 sm:-left-8 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3"
+              className="absolute -bottom-4 left-4 sm:bottom-8 sm:left-0 lg:-left-8 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3"
             >
               <div className="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center">
                 <span className="text-2xl">⭐</span>

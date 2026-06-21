@@ -39,7 +39,7 @@ export function Footer() {
   return (
     <footer className="bg-coffee-800 text-cream-200">
       <div className="container-wide section-padding">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
           {/* Brand Column */}
           <FadeIn>
             <div>

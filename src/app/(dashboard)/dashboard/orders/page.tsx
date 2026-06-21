@@ -12,7 +12,7 @@ export default async function OrdersPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-heading font-bold text-coffee-700 mb-8">
+      <h1 className="text-2xl sm:text-3xl font-heading font-bold text-coffee-700 mb-8">
         Orders
       </h1>
 

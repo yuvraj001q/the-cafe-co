@@ -11,7 +11,7 @@ export default function AboutPage() {
       <main className="pt-20 min-h-screen bg-cream-100">
         <section className="section-padding">
           <div className="container-wide">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-center">
               {/* Image */}
               <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
                 <CafeImage

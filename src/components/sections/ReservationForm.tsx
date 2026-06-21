@@ -92,7 +92,7 @@ export default function ReservationForm() {
 
   if (success) {
     return (
-      <div className="bg-white rounded-2xl shadow-lg p-10 border border-cream-200 text-center">
+      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-10 border border-cream-200 text-center">
         <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
         <h2 className="text-2xl font-heading font-bold text-coffee-700 mb-2">
           Reservation Confirmed!

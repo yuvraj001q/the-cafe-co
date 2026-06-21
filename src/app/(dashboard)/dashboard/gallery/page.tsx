@@ -12,11 +12,11 @@ export default async function GalleryManagementPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-heading font-bold text-coffee-700">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <h1 className="text-2xl sm:text-3xl font-heading font-bold text-coffee-700">
           Gallery Management
         </h1>
-        <button className="btn-primary text-sm py-2.5 px-4">
+        <button className="btn-primary text-sm py-2.5 px-4 self-start">
           <Plus className="w-4 h-4 mr-2" />
           Add Image
         </button>

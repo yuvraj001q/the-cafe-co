@@ -9,7 +9,7 @@ export function About() {
   return (
     <section className="section-padding bg-cream-100">
       <div className="container-wide">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-center">
           {/* Image Side */}
           <FadeIn direction="left">
             <div className="relative">
@@ -23,9 +23,9 @@ export function About() {
               </div>
 
               {/* Experience badge */}
-              <div className="absolute -bottom-6 -right-6 bg-coffee-500 text-white rounded-2xl shadow-xl p-6 text-center">
-                <p className="text-3xl font-heading font-bold">5+</p>
-                <p className="text-sm font-body text-cream-200">
+              <div className="absolute -bottom-4 -right-2 sm:-bottom-6 sm:-right-6 bg-coffee-500 text-white rounded-2xl shadow-xl p-4 sm:p-6 text-center">
+                <p className="text-2xl sm:text-3xl font-heading font-bold">5+</p>
+                <p className="text-xs sm:text-sm font-body text-cream-200">
                   Years of
                   <br />
                   Excellence

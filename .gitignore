@@ -36,3 +36,5 @@ next-env.d.ts
 
 # netlify
 .netlify/
+
+/src/generated/prisma

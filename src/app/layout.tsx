@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "@/styles/globals.css";
 import { BUSINESS_INFO } from "@/lib/utils";
 import { PageTransition } from "@/components/ui/PageTransition";
+import Providers from "@/components/Providers";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -128,7 +129,9 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <PageTransition>{children}</PageTransition>
+        <Providers>
+          <PageTransition>{children}</PageTransition>
+        </Providers>
       </body>
     </html>
   );

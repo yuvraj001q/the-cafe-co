@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Coffee, Eye, EyeOff } from "lucide-react";
 
@@ -12,31 +11,35 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setLoading(true);
 
-    const result = await signIn("credentials", {
-      email,
-      password,
-      redirect: false,
-    });
+    try {
+      const result = await signIn("credentials", {
+        email,
+        password,
+        redirect: false,
+        callbackUrl: "/dashboard",
+      });
 
-    if (result?.error) {
-      setError("Invalid email or password. Admin access only.");
+      if (result?.error) {
+        setError("Invalid email or password. Admin access only.");
+        setLoading(false);
+      } else {
+        window.location.href = result?.url || "/dashboard";
+      }
+    } catch {
+      setError("Something went wrong. Please try again.");
       setLoading(false);
-    } else {
-      router.push("/dashboard");
     }
   };
 
   return (
     <div className="min-h-screen bg-cream-100 flex items-center justify-center px-4">
       <div className="w-full max-w-md">
-        {/* Logo */}
         <Link href="/" className="flex items-center justify-center gap-2 mb-8">
           <div className="w-12 h-12 rounded-full bg-coffee-500 flex items-center justify-center">
             <Coffee className="w-6 h-6 text-white" />
@@ -51,7 +54,6 @@ export default function LoginPage() {
           </div>
         </Link>
 
-        {/* Login Card */}
         <div className="bg-white rounded-2xl shadow-lg p-8 border border-cream-200">
           <h1 className="text-2xl font-heading font-bold text-coffee-700 text-center mb-2">
             Welcome Back

@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
-import { Coffee, Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
+import Image from "next/image";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -40,8 +41,8 @@ export default function LoginPage() {
     <div className="min-h-screen bg-cream-100 flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <Link href="/" className="flex items-center justify-center gap-2 mb-8">
-          <div className="w-12 h-12 rounded-full bg-coffee-500 flex items-center justify-center">
-            <Coffee className="w-6 h-6 text-white" />
+          <div className="w-12 h-12 rounded-full overflow-hidden">
+            <Image src="/images/logo.jpg" alt="The Cafe Co." width={48} height={48} className="object-contain" />
           </div>
           <div>
             <p className="font-heading font-bold text-coffee-700 text-xl leading-tight">

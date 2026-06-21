@@ -8,19 +8,20 @@ import {
   LayoutDashboard,
   Calendar,
   ShoppingBag,
-  Coffee,
+  UtensilsCrossed,
   LogOut,
   Menu,
   X,
   Image as ImageIcon,
 } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 
 const ADMIN_LINKS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/dashboard/reservations", label: "Reservations", icon: Calendar },
   { href: "/dashboard/orders", label: "Orders", icon: ShoppingBag },
-  { href: "/dashboard/menu", label: "Menu", icon: Coffee },
+  { href: "/dashboard/menu", label: "Menu", icon: UtensilsCrossed },
   { href: "/dashboard/gallery", label: "Gallery", icon: ImageIcon },
 ];
 
@@ -47,8 +48,8 @@ export function AdminSidebar() {
       >
         <div className="p-6">
           <Link href="/dashboard" className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-lg bg-coffee-500 flex items-center justify-center">
-              <Coffee className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg overflow-hidden flex-shrink-0">
+              <Image src="/images/logo.jpg" alt="The Cafe Co." width={36} height={36} className="object-contain" />
             </div>
             <div>
               <p className="font-heading font-bold text-sm leading-tight">
@@ -88,7 +89,7 @@ export function AdminSidebar() {
             href="/"
             className="flex items-center gap-3 px-4 py-3 rounded-lg font-body text-sm text-cream-300 hover:bg-coffee-700 hover:text-white transition-all mb-1"
           >
-            <Coffee className="w-5 h-5" />
+            <Image src="/images/logo.jpg" alt="The Cafe Co." width={20} height={20} className="object-contain" />
             View Website
           </Link>
           <button

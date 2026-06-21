@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
+"use client";
+
 import { Navigation } from "@/components/sections/Navigation";
 import { Footer } from "@/components/sections/Footer";
-
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Learn about The Cafe Co. — a premium cafe and bakery in Haldwani, Uttarakhand, serving artisanal coffee and freshly baked goods since day one.",
-};
+import { CafeImage } from "@/components/ui/CafeImage";
 
 export default function AboutPage() {
   return (
@@ -17,12 +13,13 @@ export default function AboutPage() {
           <div className="container-wide">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
               {/* Image */}
-              <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-terracotta-100 via-cream-200 to-coffee-100 flex items-center justify-center">
-                <p className="text-coffee-300 font-body text-sm text-center px-4">
-                  About Image
-                  <br />
-                  /images/about-cafe.jpg
-                </p>
+              <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
+                <CafeImage
+                  src="/images/about.png"
+                  alt="Inside The Cafe Co. - warm and inviting atmosphere"
+                  fill
+                  placeholderColor="from-terracotta-100 via-cream-200 to-coffee-100"
+                />
               </div>
 
               {/* Content */}

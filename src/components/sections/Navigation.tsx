@@ -43,7 +43,7 @@ export function Navigation() {
             <Link href="/" className="flex items-center gap-2 group">
               <div className="relative h-10 w-10 md:h-12 md:w-12 rounded-full overflow-hidden">
                 <Image
-                  src="/images/logo.png"
+                  src="/images/logo.jpg"
                   alt="The Cafe Co. Logo"
                   fill
                   className="object-contain"

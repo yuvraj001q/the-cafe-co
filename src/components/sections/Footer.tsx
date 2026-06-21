@@ -46,7 +46,7 @@ export function Footer() {
               <Link href="/" className="flex items-center gap-2 mb-4">
                 <div className="relative h-12 w-12 rounded-full overflow-hidden">
                   <Image
-                    src="/images/logo.png"
+                    src="/images/logo.jpg"
                     alt="The Cafe Co. Logo"
                     fill
                     className="object-contain"

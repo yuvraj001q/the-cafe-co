@@ -34,7 +34,7 @@ export function CafeImage({
     return (
       <div
         className={cn(
-          "relative overflow-hidden bg-gradient-to-br flex items-center justify-center",
+          "absolute inset-0 bg-gradient-to-br flex items-center justify-center",
           placeholderColor,
           className
         )}
@@ -49,32 +49,28 @@ export function CafeImage({
   // Use regular img for external URLs (Unsplash)
   if (isExternal) {
     return (
-      <div className={cn("relative overflow-hidden", className)}>
-        <img
-          src={src}
-          alt={alt}
-          className="absolute inset-0 w-full h-full object-cover"
-          loading={priority ? "eager" : "lazy"}
-          onError={() => setHasError(true)}
-        />
-      </div>
+      <img
+        src={src}
+        alt={alt}
+        className={cn("absolute inset-0 w-full h-full object-cover", className)}
+        loading={priority ? "eager" : "lazy"}
+        onError={() => setHasError(true)}
+      />
     );
   }
 
   // Use Next Image for local images
   return (
-    <div className={cn("relative overflow-hidden", className)}>
-      <Image
-        src={src}
-        alt={alt}
-        fill={fill}
-        width={!fill ? width : undefined}
-        height={!fill ? height : undefined}
-        sizes={sizes || "(max-width: 768px) 100vw, 50vw"}
-        priority={priority}
-        className="object-cover"
-        onError={() => setHasError(true)}
-      />
-    </div>
+    <Image
+      src={src}
+      alt={alt}
+      fill={fill}
+      width={!fill ? width : undefined}
+      height={!fill ? height : undefined}
+      sizes={sizes || "(max-width: 768px) 100vw, 50vw"}
+      priority={priority}
+      className={cn("object-cover", className)}
+      onError={() => setHasError(true)}
+    />
   );
 }

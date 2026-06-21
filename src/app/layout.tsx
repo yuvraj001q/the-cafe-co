@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "@/styles/globals.css";
 import { BUSINESS_INFO } from "@/lib/utils";
+import { PageTransition } from "@/components/ui/PageTransition";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -125,7 +126,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-body antialiased">{children}</body>
+      <body className="font-body antialiased">
+        <PageTransition>{children}</PageTransition>
+      </body>
     </html>
   );
 }

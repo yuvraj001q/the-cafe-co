@@ -87,7 +87,7 @@ export function Hero() {
           >
             <div className="relative aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
               <CafeImage
-                src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&h=1000&fit=crop"
+                src="/images/hero.png"
                 alt="The Cafe Co. - Cozy cafe interior with warm lighting"
                 fill
                 priority

@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 100% 98%;
+    --foreground: 24 30% 14%;
+    --cream: 36 60% 97%;
+    --coffee: 24 35% 43%;
+    --amber: 36 80% 55%;
+    --terracotta: 22 55% 57%;
+    --olive: 88 22% 45%;
+  }
+
+  * {
+    @apply border-coffee-100;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-100 text-coffee-800 font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading text-coffee-700;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-3.5 bg-coffee-500 text-white font-body font-semibold rounded-lg
+      hover:bg-coffee-600 active:bg-coffee-700 transition-all duration-200 ease-out
+      shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-3.5 bg-transparent border-2 border-coffee-500 text-coffee-500 font-body font-semibold rounded-lg
+      hover:bg-coffee-500 hover:text-white transition-all duration-200 ease-out;
+  }
+
+  .btn-amber {
+    @apply inline-flex items-center justify-center px-8 py-3.5 bg-amber-400 text-coffee-800 font-body font-semibold rounded-lg
+      hover:bg-amber-500 active:bg-amber-600 transition-all duration-200 ease-out
+      shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-16 md:py-24;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-coffee-500 to-terracotta-400 bg-clip-text text-transparent;
+  }
+
+  .image-placeholder {
+    @apply bg-cream-200 flex items-center justify-center text-coffee-300;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -28,6 +28,7 @@ export function CafeImage({
   placeholderColor = "from-cream-200 via-coffee-100 to-amber-50",
 }: CafeImageProps) {
   const [hasError, setHasError] = useState(false);
+  const isExternal = src.startsWith("http");
 
   if (hasError) {
     return (
@@ -45,6 +46,22 @@ export function CafeImage({
     );
   }
 
+  // Use regular img for external URLs (Unsplash)
+  if (isExternal) {
+    return (
+      <div className={cn("relative overflow-hidden", className)}>
+        <img
+          src={src}
+          alt={alt}
+          className="absolute inset-0 w-full h-full object-cover"
+          loading={priority ? "eager" : "lazy"}
+          onError={() => setHasError(true)}
+        />
+      </div>
+    );
+  }
+
+  // Use Next Image for local images
   return (
     <div className={cn("relative overflow-hidden", className)}>
       <Image

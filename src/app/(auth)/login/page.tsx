@@ -22,14 +22,13 @@ export default function LoginPage() {
         email,
         password,
         redirect: false,
-        callbackUrl: "/dashboard",
       });
 
       if (result?.error) {
         setError("Invalid email or password. Admin access only.");
         setLoading(false);
       } else {
-        window.location.href = result?.url || "/dashboard";
+        window.location.href = "/dashboard";
       }
     } catch {
       setError("Something went wrong. Please try again.");

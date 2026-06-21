@@ -3,8 +3,9 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { BUSINESS_INFO } from "@/lib/utils";
-import { Menu, X, Coffee, MapPin } from "lucide-react";
+import { Menu, X, MapPin } from "lucide-react";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -40,8 +41,14 @@ export function Navigation() {
           <div className="flex items-center justify-between h-16 md:h-20 px-4 sm:px-6 lg:px-8">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 group">
-              <div className="w-9 h-9 rounded-lg bg-coffee-500 flex items-center justify-center group-hover:bg-coffee-600 transition-colors">
-                <Coffee className="w-5 h-5 text-white" />
+              <div className="relative h-10 w-10 md:h-12 md:w-12 rounded-full overflow-hidden">
+                <Image
+                  src="/images/logo.png"
+                  alt="The Cafe Co. Logo"
+                  fill
+                  className="object-contain"
+                  priority
+                />
               </div>
               <div className="hidden sm:block">
                 <p className="font-heading font-bold text-coffee-700 text-lg leading-tight">

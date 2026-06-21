@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { BUSINESS_INFO } from "@/lib/utils";
 import { FadeIn } from "@/components/ui/FadeIn";
 import {
-  Coffee,
   MapPin,
   Phone,
   Mail,
@@ -44,8 +44,13 @@ export function Footer() {
           <FadeIn>
             <div>
               <Link href="/" className="flex items-center gap-2 mb-4">
-                <div className="w-9 h-9 rounded-lg bg-coffee-500 flex items-center justify-center">
-                  <Coffee className="w-5 h-5 text-white" />
+                <div className="relative h-12 w-12 rounded-full overflow-hidden">
+                  <Image
+                    src="/images/logo.png"
+                    alt="The Cafe Co. Logo"
+                    fill
+                    className="object-contain"
+                  />
                 </div>
                 <div>
                   <p className="font-heading font-bold text-white text-lg leading-tight">

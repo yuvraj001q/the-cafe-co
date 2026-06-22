@@ -25,6 +25,7 @@ export const BUSINESS_INFO = {
   },
   contact: {
     phone: "+91 XXXXX XXXXX",
+    whatsapp: "919876543210",
     email: "hello@thecafeco.in",
     instagram: "https://www.instagram.com/the.cafecompany",
     googleMaps:
